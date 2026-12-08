@@ -1,6 +1,6 @@
 ---
 name: review-council
-description: Council review of a branch before its first push – three independent reviewers on the three models the harness file names (by default Claude Fable 5.2, Gemini 4 Neon and GPT-6.2 Sol) review and score the same diff in parallel; the findings are merged and verified against the code, the user decides fix or decline per finding, accepted fixes are folded into the branch, and rounds repeat until no must or should is open. Use when the user says "council", asks for a three-model or multi-model review of a branch or pull request, and as the review step of issue-to-pr, where its coordinator convenes it. For a quick single-reviewer check of current, staged or last-commit work use code-review instead.
+description: Council review of a branch before its first push – three independent reviewers on the three models the harness file names (by default Claude Fable 5.2, Gemini 4 Neon and GPT-6.1 Sol) review and score the same diff in parallel; the findings are merged and verified against the code, the user decides fix or decline per finding, accepted fixes are folded into the branch, and rounds repeat until no must or should is open. Use when the user says "council", asks for a three-model or multi-model review of a branch or pull request, and as the review step of issue-to-pr, where its coordinator convenes it. For a quick single-reviewer check of current, staged or last-commit work use code-review instead.
 license: MIT
 metadata:
   author: Alexander Thalhammer
@@ -17,7 +17,7 @@ Placeholders: `<repo>` is the main checkout (`AGENTS.md`, "Local notes"), `<work
 
 ## The council
 
-The roster is the harness file's: three reviewers, each with a model, an effort level and the way it runs – a subagent, a delegated child, or a CLI in read-only mode (`.claude/CLAUDE.md`, "Reviews when requested"; `.opencode/OPENCODE.md`). Different models find different things, so three seats on three models is the point. The default roster is Claude Fable 5.2, Gemini 4 Neon and GPT-6.2 Sol; the implementer takes no seat. The Fable seat is a fresh agent like the other two – it never saw the conversation that wrote the change, even when Fable orchestrates that conversation.
+The roster is the harness file's: three reviewers, each with a model, an effort level and the way it runs – a subagent, a delegated child, or a CLI in read-only mode (`.claude/CLAUDE.md`, "Reviews when requested"; `.opencode/OPENCODE.md`). Different models find different things, so three seats on three models is the point. The default roster is Claude Fable 5.2, Gemini 4 Neon and GPT-6.1 Sol; the implementer takes no seat. The Fable seat is a fresh agent like the other two – it never saw the conversation that wrote the change, even when Fable orchestrates that conversation.
 
 - **No roster in the harness file:** three subagents of the session model, and the reply says that all scores come from one model.
 - **The user names other members:** use those.
